@@ -293,26 +293,6 @@ def pagina_inicio(model):
 """, unsafe_allow_html=True)
     st.markdown('</div></div>', unsafe_allow_html=True)
 
-    with st.expander("Ver las 120 probabilidades"):
-        all_p = probs[0].tolist()
-        sorted_idx = sorted(range(len(all_p)), key=lambda i: all_p[i], reverse=True)
-        cols = st.columns(3)
-        for ci, i in enumerate(sorted_idx):
-            p = all_p[i] * 100
-            if p < 0.1: continue
-            with cols[ci % 3]:
-                st.markdown(f"""
-<div class="prob-item">
-    <div class="prob-name">{format_breed(CATEGORIAS[i])}</div>
-    <div class="prob-row">
-        <div class="prob-bar">
-            <div style="width:{p:.1f}%; height:100%; background:linear-gradient(90deg,var(--primary),#3b82f6);"></div>
-        </div>
-        <span class="prob-pct">{p:.2f}%</span>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
     st.markdown("""
 <div class="footer">
     DogVision - ResNet18 - PyTorch + Streamlit
